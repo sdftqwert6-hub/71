@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>JoJo’s Bizarre Adventure fan site</title>
+    <meta name="claude:search" content="Animated fan site about JoJo’s Bizarre Adventure. Pick a part to recolor the page and open artwork in a colorful gallery.">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=Rubik:wght@400;700&display=swap">
+    <link rel="stylesheet" href="src/style.css">
+</head>
+
+<body>
+    <div class="progress" id="progress"></div>
+    <header><a class="logo" href="#home">JoJo fan page</a>
+        <nav><a href="#about">Story</a><a href="#parts">Parts</a><a href="#gallery">Gallery</a></nav>
+    </header>
+    <main>
+        <section class="hero" id="home">
+            <div>
+                <h1>JoJo’s Bizarre Adventure</h1>
+                <p>One family, nine parts, and the most dramatic poses in manga. Created by Hirohiko Araki.</p>
+                <a class="btn" href="#parts">Choose your part</a>
+            </div>
+            <div class="stack" id="stack">
+                <img class="c1" src="images/4.jpg" alt="Steel Ball Run volume 12 cover">
+                <img class="c2" src="images/1.jpg" alt="Steel Ball Run volume 6 cover">
+                <img class="c3" src="images/2.jpg" alt="JoJo A-Go!Go! art book cover">
+            </div>
+            <span class="go g1" aria-hidden="true">ゴ</span><span class="go g2" aria-hidden="true">ゴ</span><span class="go g3" aria-hidden="true">ゴ</span><span class="go g4" aria-hidden="true">ゴ</span>
+        </section>
+        <div class="marquee" aria-hidden="true">
+            <div><span>ゴゴゴゴ To be continued ゴゴゴゴ To be continued </span><span>ゴゴゴゴ To be continued ゴゴゴゴ To be continued </span></div>
+        </div>
+        <section id="about" class="block">
+            <h2>A strange family story</h2>
+            <p class="lead">The manga began in 1987. Each part follows a new hero connected to the Joestar line, with a new place, time and style. From Part 3 on, fights revolve around Stands: spirit powers with their own strange rules.</p>
+        </section>
+        <section id="parts" class="block parts">
+            <h2>Nine parts</h2>
+            <p>Tap a part and the whole page changes color.</p>
+            <div class="tabs" id="tabs"></div>
+            <div class="panel" id="panel" aria-live="polite"><img id="pimg" alt="">
+                <div>
+                    <h3 id="name"></h3>
+                    <p id="hero"></p>
+                    <p id="text"></p>
+                </div>
+            </div>
+        </section>
+        <section id="gallery" class="block">
+            <h2>Gallery</h2>
+            <p>Tap a picture to see it big.</p>
+            <div class="grid">
+                <button class="wide"><img src="images/3.jpg" alt="JoJo Caravan key art"></button>
+                <button><img src="images/1.jpg" alt="Steel Ball Run volume 6"></button>
+                <button><img src="images/2.jpg" alt="JoJo A-Go!Go! art book"></button>
+                <button><img src="images/4.jpg" alt="Steel Ball Run volume 12"></button>
+                <button><img src="images/5.jpg" alt="Dark red artwork of a fighter and his Stand"></button>
+            </div>
+        </section>
+    </main>
+    <footer>Unofficial fan page. Artwork belongs to its creators.</footer>
+    <dialog id="box"><img id="big" alt=""><button id="close">Close</button></dialog>
+    <script>
+        const $ = id => document.getElementById(id);
+        const parts = [
+            ['Phantom Blood', 'Jonathan Joestar', 'A gentleman faces his adopted brother Dio in Victorian England.', '#2450a6', '#ffc21c'],
+            ['Battle Tendency', 'Joseph Joestar', 'A quick-witted trickster takes on the ancient Pillar Men.', '#0f7c72', '#ffb03a'],
+            ['Stardust Crusaders', 'Jotaro Kujo', 'A road trip from Japan to Egypt to stop DIO.', '#4b2a85', '#ffd23f'],
+            ['Diamond Is Unbreakable', 'Josuke Higashikata', 'A mystery hides in the quiet town of Morioh.', '#b0246f', '#7ee8fa'],
+            ['Golden Wind', 'Giorno Giovanna', 'A young dreamer rises through an Italian gang.', '#8a1c4a', '#f8d348'],
+            ['Stone Ocean', 'Jolyne Cujoh', 'Jotaro’s daughter fights her way through a Florida prison.', '#146a8c', '#b9f45a'],
+            ['Steel Ball Run', 'Johnny Joestar', 'A horse race across America in 1890.', '#c2491d', '#ffe15c'],
+            ['JoJolion', 'Josuke Higashikata (a new one)', 'A man with no memory searches for who he is.', '#33528a', '#ffd0e6'],
+            ['The JOJOLands', 'Jodio Joestar', 'A young man in Hawaii wants to get very rich.', '#17704a', '#ff9ecb']
+        ];
+        const S = ["In 1880s England, young Jonathan Joestar’s life changes when Dio Brando is adopted into his family. A mysterious stone mask turns Dio into a vampire, and Jonathan learns the breathing art called Hamon to stop him.", "In 1938, Jonathan’s grandson Joseph runs into the Pillar Men, ancient beings who have woken up. With Caesar Zeppeli and his teacher Lisa Lisa, he trains in Hamon and wins with tricks as much as strength.", "DIO has returned, and Jotaro’s mother Holly falls gravely ill. To save her, Jotaro, Joseph, Avdol, Kakyoin, Polnareff and the dog Iggy travel from Japan to Egypt, fighting Stand users along the way.", "In 1999, Josuke meets Jotaro and learns that a Stand-giving arrow is loose in Morioh. With friends like Koichi, Okuyasu and the manga artist Rohan, he hunts a killer hiding in plain sight.", "In 2001 Italy, Giorno Giovanna dreams of becoming a gang star to protect ordinary people. He joins Bruno Bucciarati’s team inside the Passione gang and sets out to take down its mysterious boss.", "In 2011, Jolyne is framed for a crime and sent to Green Dolphin Street Prison in Florida. When her father Jotaro is put in danger, she awakens her Stand and gathers allies to uncover a plot behind the walls.", "In a new universe in 1890, former jockey Johnny Joestar has lost the use of his legs. He meets Gyro Zeppeli, who uses the Spin of steel balls, and joins a race across America that hides a much bigger prize.", "In Morioh after a great earthquake, Yasuho finds a young man with no memory. He is named Josuke and taken in by the Higashikata family, while the search for his past leads to the Rock Humans.", "In Hawaii, Jodio Joestar works with his sibling Dragona and a small crew. A job to steal a diamond leads them to a strange lava rock that could change their fortunes."],
+            P = ["images/p1.jpg", "images/p2.jpg", "images/p3.jpg", "images/p4.jpg", "images/p5.jpg", "images/p6.jpg", "images/p7.jpg", "images/p8.jpg", "images/p9.jpg"];
+
+        function pick(i) {
+            const [n, h, t, a, b] = parts[i], r = document.documentElement.style;
+            r.setProperty('--a', a);
+            r.setProperty('--b', b);
+            $('name').textContent = 'Part ' + (i + 1) + ': ' + n;
+            $('hero').textContent = h;
+            $('text').textContent = S[i];
+            $('pimg').src = P[i];
+            $('pimg').alt = 'Part ' + (i + 1) + ': ' + n + ' artwork';
+            [...$('tabs').children].forEach((el, j) => el.setAttribute('aria-pressed', i === j));
+            $('panel').animate([{
+                transform: 'scale(.85) rotate(-3deg)',
+                opacity: 0
+            }, {
+                transform: 'none',
+                opacity: 1
+            }], {
+                duration: 450,
+                easing: 'cubic-bezier(.2,1.6,.4,1)'
+            });
+        }
+        parts.forEach((p, i) => {
+            const el = document.createElement('button');
+            el.textContent = i + 1;
+            el.ariaLabel = 'Part ' + (i + 1) + ': ' + p[0];
+            el.onclick = () => pick(i);
+            $('tabs').append(el)
+        });
+        pick(0);
+        $('pimg').onclick = () => {
+            $('big').src = $('pimg').src;
+            $('big').alt = $('pimg').alt;
+            $('box').showModal()
+        };
+        addEventListener('scroll', () => {
+            $('progress').style.transform = 'scaleX(' + scrollY / (document.body.scrollHeight - innerHeight || 1) + ')'
+        }, {
+            passive: true
+        });
+        const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+        if (!calm) {
+            $('home').onpointermove = e => {
+                const s = $('stack').style;
+                s.setProperty('--x', (e.clientX / innerWidth - .5).toFixed(3));
+                s.setProperty('--y', (e.clientY / innerHeight - .5).toFixed(3))
+            };
+            document.querySelectorAll('.grid button').forEach(c => {
+                c.onpointermove = e => {
+                    const q = c.getBoundingClientRect();
+                    c.style.transform = `perspective(700px) rotateY(${((e.clientX-q.left)/q.width-.5)*12}deg) rotateX(${(.5-(e.clientY-q.top)/q.height)*12}deg)`
+                };
+                c.onpointerleave = () => c.style.transform = '';
+            });
+        }
+        document.querySelectorAll('.grid button').forEach(c => c.onclick = () => {
+            const m = c.querySelector('img');
+            $('big').src = m.src;
+            $('big').alt = m.alt;
+            $('box').showModal()
+        });
+        $('close').onclick = () => $('box').close();
+        $('box').onclick = e => {
+            if (e.target === $('box')) $('box').close()
+        };
+    </script>
+</body>
+
+</html>
